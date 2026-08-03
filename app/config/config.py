@@ -43,11 +43,11 @@ class Settings(BaseSettings):
     # 上下文配置
     max_context_messages: int = 10
 
-    #本地配置文件
+    #本地配置文件,仅本地使用，生产上不 忽略：
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",
-        "extra": "allow",
+        "extra": "allow", # {忽略：ignore，允许：allow}
         }
         
 settings = Settings()
