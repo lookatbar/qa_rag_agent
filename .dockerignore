@@ -7,6 +7,8 @@ __pycache__/
 venv/
 .env
 .env.local
+.env.*
+!.env.example
 chroma_db/
 uploads/
 test/
@@ -14,3 +16,4 @@ docs/
 .vscode/
 *.md
 !README.md
+.github/

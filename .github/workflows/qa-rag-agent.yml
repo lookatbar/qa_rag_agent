@@ -49,8 +49,6 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
   deploy:
     needs: build-and-push
@@ -79,15 +77,24 @@ jobs:
             # 创建数据目录
             mkdir -p /data/qa-rag-agent/chroma_db
             mkdir -p /data/qa-rag-agent/uploads
+            mkdir -p /data/qa-rag-agent/config
 
-            # 启动新容器
+            # 生成 .env 配置文件（仅 root 可读）
+            cat > /data/qa-rag-agent/config/.env << 'ENVEOF'
+            LLM_API_KEY=${{ secrets.LLM_API_KEY }}
+            LLM_BASE_URL=${{ secrets.LLM_BASE_URL }}
+            LLM_MODEL=${{ secrets.LLM_MODEL }}
+            ENVEOF
+            chmod 600 /data/qa-rag-agent/config/.env
+
+            # 启动新容器（密钥通过文件挂载，不暴露在 docker inspect 中）
             docker run -d \
               --name ${{ env.IMAGE_NAME }} \
               --restart unless-stopped \
               -p ${{ env.DEPLOY_PORT }}:3001 \
               -v /data/qa-rag-agent/chroma_db:/app/chroma_db \
               -v /data/qa-rag-agent/uploads:/app/uploads \
-              -e LLM_API_KEY="${{ secrets.LLM_API_KEY }}" \
+              -v /data/qa-rag-agent/config/.env:/app/.env:ro \
               ${{ env.TENCENTCLOUD_REGISTRY }}/${{ env.TENCENTCLOUD_NAMESPACE }}/${{ env.IMAGE_NAME }}:latest
 
             # 清理旧镜像
