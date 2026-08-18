@@ -6,7 +6,7 @@ def create_splitter() -> RecursiveCharacterTextSplitter:
     return RecursiveCharacterTextSplitter(
         chunk_size=settings.chunk_size,
         chunk_overlap=settings.chunk_overlap,
-        separator=settings.separator
+        separators=settings.separator
     )
 
 def split_text(text: str) -> list[str]:

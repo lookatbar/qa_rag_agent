@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
    # Retrieval 召回配置
     retrieval_top_k: int = 5
-    retrieval_similarity_threshold: float = 0.3
+    retrieval_similarity_threshold: float = 0.5
 
     # 文件上传
     upload_dir: str = "./uploads"
