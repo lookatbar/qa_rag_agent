@@ -1,0 +1,19 @@
+services:
+  mineru-cpu:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cpu
+    environment:
+      MINERU_DEVICE: cpu
+      MINERU_MODEL_SOURCE: modelscope
+    volumes:
+      # Windows D:\pdf_files 映射到容器 /input
+      - /mnt/d/pdf_files:/input
+      - /mnt/d/pdf_out:/output
+      # 模型缓存持久化，避免每次重建容器重下模型
+      - mineru_cache:/root/.cache/modelscope
+    stdin_open: true
+    tty: true
+
+volumes:
+  mineru_cache:
