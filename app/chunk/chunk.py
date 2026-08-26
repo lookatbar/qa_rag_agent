@@ -50,6 +50,7 @@ from app.chunk.router.StrategyRegistry import StrategyRegistry
 from app.chunk.router.StrategyRouter import StrategyRouter
 from app.chunk.router.SplitterEngine import SplitterEngine
 from app.chunk.router.DynamicParameterTuner import DynamicParameterTuner
+from app.config.config import settings
 
 
 # ===========================================================================
@@ -671,7 +672,14 @@ _DEFAULT_SERVICE: Optional[ChunkService] = None
 def _get_default_service() -> ChunkService:
     global _DEFAULT_SERVICE
     if _DEFAULT_SERVICE is None:
-        _DEFAULT_SERVICE = ChunkService()
+        _DEFAULT_SERVICE = ChunkService(
+        llm_api_key = settings.llm_api_key,
+        llm_api_base_url = settings.llm_base_url,
+        bert_model_path = settings.chunk_bert_model_path,
+        l2_threshold = settings.chunk_l2_threshold,
+        l3_threshold = settings.chunk_l3_threshold,
+        review_threshold = settings.chunk_review_threshold
+    )
     return _DEFAULT_SERVICE
 
 

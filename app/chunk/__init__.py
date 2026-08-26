@@ -24,7 +24,7 @@ app.chunk
 from __future__ import annotations
 
 # ---------------- 便捷函数（面向外部直接调用） ----------------
-from app.chunk.api import (
+from app.chunk.chunk import (
     chunk_file,
     chunk_text,
     classify,
@@ -38,7 +38,7 @@ from app.chunk.api import (
 )
 
 # ---------------- 可复用服务实例 ----------------
-from app.chunk.api import ChunkService
+from app.chunk.chunk import ChunkService
 
 # ---------------- 常用枚举（便于调用方做类型匹配） ----------------
 from app.chunk.classifier.emuns import DocCategory, DocSubCategory

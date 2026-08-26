@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     db_password: str = ""
 
     #Chroma 向量数据库配置
-    chroma_db_path: str = "./chroma_db"
+    chroma_db_path: str = "./resources/chroma_db"
     chroma_db_name: str = "qa_rag_documents"
 
     # Embedding model
@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     chunk_size: int = 500
     chunk_overlap: int = 50
     separator: list[str] = ["\n\n", "\n", "。", "！", "？", "；", ".", "!", "?", ";", " ",""]
+    chunk_bert_model_path: str = "./resources/models/chinese-macbert-base"
+    chunk_l2_threshold: float = 0.75
+    chunk_l3_threshold: float = 0.70
+    chunk_review_threshold: float = 0.6
 
    # Retrieval 召回配置
     retrieval_top_k: int = 5

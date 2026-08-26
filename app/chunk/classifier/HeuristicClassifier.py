@@ -1,5 +1,5 @@
 from typing import Dict, Any, Optional
-from app.chunk.classifier.emuns import DocCategory,ClassificationResult
+from app.chunk.classifier.emuns import DocCategory,ClassificationResult,DocSubCategory
 
 
 class HeuristicClassifier:
